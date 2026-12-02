@@ -9,14 +9,15 @@
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="wrap masthead"><a class="brand" href="index.html">Akshay Utture</a><nav aria-label="Primary"><a href="index.html#work">Work</a> <a href="writing.html">Blogs</a> <a href="research.html">Research</a> <a href="Resume.pdf">Résumé</a></nav></header>
+  <header class="wrap masthead"><h1 class="site-name"><a class="brand" href="index.html">Akshay Utture</a></h1><nav aria-label="Primary"><a href="index.html#work">Work</a> <a href="writing.html">Blogs</a> <a href="research.html">Research</a> <a href="Resume.pdf">Résumé</a></nav></header>
   <main id="content" class="wrap">
 
     <section class="hero">
-      <div>
-        <p class="eyebrow">Principal Engineer at Harness</p>
-        <h1>Designing the AI-native SDLC</h1>
-        <p class="intro">Enabling engineering teams to build software factories that automate the entire software development lifecycle.</p>
+      <div class="bio">
+        <p>I’m a <strong>researcher and principal engineer</strong> at <a href="https://augmentcode.com/">Augment Code</a> by Harness. I proposed Augment Code Review and led the team that built it 0-&gt;1 and scaled it across enterprises. I now lead work on Cosmos agents, <strong>designing the AI-native SDLC</strong> to enable engineering teams to build software factories that automate the entire software development lifecycle.</p>
+        <p>Previously, I worked in the Programming Systems group at <a href="https://www.uber.com/">Uber</a>, where I built AI-powered developer tools used by thousands of engineers.</p>
+        <p>I enjoy working at the intersection of engineering, research, and product, transforming how software engineering is done with AI.</p>
+        <p>I earned my <strong>PhD in Computer Science</strong> from <a href="https://www.ucla.edu/">UCLA</a>, where I worked with <a href="https://web.cs.ucla.edu/~palsberg/">Jens Palsberg</a> on program analysis, automated program repair, and developer tools. I hold a B.Tech. and M.Tech. in Computer Science from <a href="https://www.iitm.ac.in/">IIT Madras</a>.</p>
       </div>
       <img src="images/b1.jpg" alt="Akshay Utture" width="2197" height="2289">
     </section>
@@ -24,30 +25,36 @@
       <h2 id="evolution-title">The Evolution of Automated Code Review and Software Factories</h2>
       <ol class="timeline" role="list">
         <li>
-          <p class="timeline-date">2023 and before</p>
-          <div>
-            <h3>What could a compiler catch?</h3>
+          <details>
+            <summary>
+              <span class="timeline-date">2023 and before</span>
+              <span class="timeline-title">What could a compiler catch?</span>
+            </summary>
             <p>Type systems, static analyses, and linters were the most successful automated reviewers I knew. They were cheap to run and reliable within their scope. A type checker could rule out a whole class of errors while telling you very little about whether the program did what its author intended. My Ph.D. work explored what developers needed from tools that could catch only a subset of bugs and vulnerabilities.</p>
             <ul class="timeline-links" role="list">
               <li><a href="https://escholarship.org/uc/item/9561b2zb">My Ph.D. dissertation</a></li>
             </ul>
-          </div>
+          </details>
         </li>
         <li>
-          <p class="timeline-date">2024</p>
-          <div>
-            <h3>The first LLM-based AI Code Reviewers</h3>
+          <details>
+            <summary>
+              <span class="timeline-date">2024</span>
+              <span class="timeline-title">The first LLM-based AI Code Reviewers</span>
+            </summary>
             <p>With reasoning models such as OpenAI’s o1, AI reviewers began catching bugs that our earlier tools missed. At Uber, uReview could even suggest a fix within a single file. Developers quickly found uses for it.</p>
             <p>Two problems kept coming up. How could we keep a model that sometimes invented bugs from wasting a reviewer’s time? And with a small context window, how could we find the few lines elsewhere in the file or repository that made a change unsafe? We had to choose that context before asking the model to review the pull request (PR). Catching every important bug still felt a long way off.</p>
             <ul class="timeline-links" role="list">
               <li><a href="https://www.uber.com/us/en/blog/ureview/">uReview at Uber</a></li>
             </ul>
-          </div>
+          </details>
         </li>
         <li>
-          <p class="timeline-date">2025</p>
-          <div>
-            <h3>Agentic code review</h3>
+          <details>
+            <summary>
+              <span class="timeline-date">2025</span>
+              <span class="timeline-title">Agentic code review</span>
+            </summary>
             <p>Coding agents from Augment and Cursor, and later Claude Code and Codex, could investigate a change in steps. An agent could read a diff, follow a call into another file, and use what it found to decide where to look next. Catching all the important bugs started to feel plausible.</p>
             <p>Agents still hallucinated, missed instructions, and offered suggestions that developers routinely passed over. Asking for a more exhaustive review often surfaced more real bugs alongside more noise. We needed to measure both precision (what fraction of reported bugs were real) and recall (what fraction of known bugs the reviewer caught). Measuring both let us see whether a change to the agent actually improved review. Our benchmark comparison and later CodeReviewBench paper describe how we approached that problem.</p>
             <ul class="timeline-links" role="list">
@@ -55,37 +62,43 @@
               <li><a href="https://arxiv.org/abs/2611.26942">CodeReviewBench · NeurIPS 2026</a></li>
               <li><a href="https://www.augmentcode.com/blog/how-we-built-high-quality-ai-code-review-agent">How we built our review agent</a></li>
             </ul>
-          </div>
+          </details>
         </li>
         <li>
-          <p class="timeline-date">January–June 2026</p>
-          <div>
-            <h3>Multiple PR to merge agents</h3>
+          <details>
+            <summary>
+              <span class="timeline-date">January–June 2026</span>
+              <span class="timeline-title">Multiple PR to merge agents</span>
+            </summary>
             <p>As labs gained access to more review data and evals for reinforcement learning, models got better at reviewing code directly. I started seeing a general-purpose coding agent achieve high precision and recall with a prompt as simple as “Review this PR, aiming to catch all issues while minimizing false positives.” Some of the work we had put into the agent harness was becoming redundant.</p>
             <p>Yet developers were still reading every line and testing changes by hand. Even an excellent review could leave the time to merge largely unchanged. At Augment we began dividing up that work. Agents could approve low-risk PRs under a team’s policy, review individual lines, surface architectural decisions for discussion, run end-to-end tests, and fix review findings, CI failures, and merge conflicts. Engineers kept the final merge decision.</p>
             <ul class="timeline-links" role="list">
               <li><a href="https://www.augmentcode.com/blog/optimizing-pr-to-merge-loop">Our August write-up on the path from PR to merge</a></li>
             </ul>
-          </div>
+          </details>
         </li>
         <li>
-          <p class="timeline-date">July–December 2026</p>
-          <div>
-            <h3>Software Factories</h3>
+          <details>
+            <summary>
+              <span class="timeline-date">July–December 2026</span>
+              <span class="timeline-title">Software Factories</span>
+            </summary>
             <p>As agents took on more coding and review, model labs and AI-native startups began connecting them across the software development lifecycle. At Augment, this became our software factory. Agents could take a requirement through a ticket and a PR into production. The interesting part for me was what happened next.</p>
             <p>A production metric or a piece of user feedback could lead an agent to investigate, open a ticket, propose a new requirement, or prepare a fix. The goal was for agents to carry the work between stages and bring in a person when the next step called for judgment.</p>
             <ul class="timeline-links" role="list">
               <li><a href="https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">How we built Augment’s software factory</a></li>
             </ul>
-          </div>
+          </details>
         </li>
         <li>
-          <p class="timeline-date">2027 onwards · Outlook</p>
-          <div>
-            <h3>The future of agentic software engineering</h3>
+          <details>
+            <summary>
+              <span class="timeline-date">2027 onwards · Outlook</span>
+              <span class="timeline-title">The future of agentic software engineering</span>
+            </summary>
             <p>I expect software factories to become common among companies that adopt AI early. The hard problems I see ahead are giving agents reliable long-term memory, helping them improve from experience, and trusting them with more design decisions. An agent that remembers why a team rejected a design has a better chance of knowing when to revisit it.</p>
             <p>I think we’ll get ever closer to automating the whole development lifecycle. I doubt we’ll reach 100%. People still have to decide what the company is for, which values it stands for, and what they’re willing to do to achieve its mission.</p>
-          </div>
+          </details>
         </li>
       </ol>
     </section>
@@ -107,6 +120,7 @@
       <h2>About</h2>
       <p>I like open-ended engineering problems where figuring out what to solve is part of the work. I draw on theory, heuristics, and experiments depending on what helps the tool work under real constraints.</p>
       <p>Outside work, I like reading and talking about philosophy, psychology, and economics. I also like traveling to see friends and family.</p>
+      <p>On a personal note, I’m married to Kriti Bapnad Utture.</p>
     </section>
     <span id="contact"></span>
 
