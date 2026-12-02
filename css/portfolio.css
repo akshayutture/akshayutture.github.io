@@ -19,7 +19,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .masthead { border-bottom: 1px solid var(--line); }
 .masthead a { color: var(--ink); text-decoration: none; }
 .masthead a:hover, .masthead [aria-current] { text-decoration: underline; }
-.brand { font-weight: 750; }
+.brand { font-size: 1.1875rem; font-weight: 750; }
 nav, .footer div { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
 h1, h2, h3 { line-height: 1.1; margin: 0; font-family: Georgia, serif; font-weight: 500; }
 h1 { font-size: clamp(2.65rem, 6.5vw, 5.25rem); letter-spacing: -.065em; }
