@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Akshay Utture builds AI agents and evals for developer tools. Principal Engineer at Harness.">
+  <meta name="description" content="Akshay Utture builds AI agents and evals for developer tools. Principal engineer at Augment Code by Harness.">
   <title>Akshay Utture</title>
   <link rel="stylesheet" href="css/portfolio.css">
 </head>
@@ -14,7 +14,7 @@
 
     <section class="hero">
       <div class="bio">
-        <p>I’m a <strong>researcher and principal engineer</strong> at <a href="https://augmentcode.com/">Augment Code</a> by Harness. I proposed Augment Code Review and led the team that built it 0-&gt;1 and scaled it across enterprises. I now lead the development of Cosmos agents. We’re <strong>designing the AI-native SDLC</strong> so engineering teams can build software factories that automate work from requirements through production.</p>
+        <p>I’m a <strong>researcher and principal engineer</strong> at <a href="https://augmentcode.com/">Augment Code</a> by Harness. I proposed Augment Code Review and led the team that built it 0-&gt;1 and scaled it across enterprises. I now lead the development of Cosmos agents. We’re <strong>designing the AI-native SDLC</strong> so engineering teams can build software factories that automate all SDLC stages from requirements through production.</p>
         <p>Previously, I worked in the Programming Systems group at <a href="https://www.uber.com/">Uber</a>, where I built AI-powered developer tools used by thousands of engineers.</p>
         <p>I enjoy working at the intersection of engineering, research, and product, transforming how software engineering is done with AI.</p>
         <p>I earned my <strong>PhD in Computer Science</strong> from <a href="https://www.ucla.edu/">UCLA</a>, where I worked with <a href="https://web.cs.ucla.edu/~palsberg/">Jens Palsberg</a> on program analysis, automated program repair, and developer tools. I hold a B.Tech. and M.Tech. in Computer Science from <a href="https://www.iitm.ac.in/">IIT Madras</a>.</p>
@@ -30,9 +30,9 @@
               <span class="timeline-date">2023 and before</span>
               <span class="timeline-title">What could a compiler catch?</span>
             </summary>
-            <p>Type systems, static analyses, and linters were the most successful automated reviewers I knew. They were cheap to run and reliable within their scope. A type checker could rule out a whole class of errors while telling you very little about whether the program did what its author intended. My Ph.D. work explored what developers needed from tools that could catch only a subset of bugs and vulnerabilities.</p>
+            <p>The most successful automated code review tools were deterministic tools such as compiler-based type systems, static analyses, and linters. They were cheap and reliable, and they worked really well on a subset of bugs and vulnerabilities, but were far from guaranteeing the overall correctness of the software. See my PhD dissertation linked below for a brief overview.</p>
             <ul class="timeline-links" role="list">
-              <li><a href="https://escholarship.org/uc/item/9561b2zb">My Ph.D. dissertation</a></li>
+              <li><a href="https://escholarship.org/uc/item/9561b2zb">My PhD dissertation</a></li>
             </ul>
           </details>
         </li>
@@ -42,8 +42,8 @@
               <span class="timeline-date">2024</span>
               <span class="timeline-title">The first LLM-based AI Code Reviewers</span>
             </summary>
-            <p>With reasoning models such as OpenAI’s o1, AI reviewers began catching bugs that our earlier tools missed. At Uber, uReview could even suggest a fix within a single file. Developers quickly found uses for it.</p>
-            <p>Two problems kept coming up. How could we keep a model that sometimes invented bugs from wasting a reviewer’s time? And with a small context window, how could we find the few lines elsewhere in the file or repository that made a change unsafe? We had to choose that context before asking the model to review the pull request (PR). Catching every important bug still felt a long way off.</p>
+            <p>With the advent of reasoning models starting with OpenAI’s o1, LLMs could finally reason about code, and AI code review tools (like uReview at Uber, linked below) started catching many bugs that previous automated tools could never catch. We even recommended single-file fixes. Uber developers quickly adopted these tools and found a lot of value.</p>
+            <p>However, there were two key challenges at this stage. First, how do you use hallucinating, unreliable LLMs to generate review comments with few false positives? Second, how do you pull in the right context from the rest of the file and other files to review a given file in a pull request (PR)? Remember, we didn’t have agents yet, and context windows were small. The longer-term goal of “catching all important bugs in a PR” was still far out of sight.</p>
             <ul class="timeline-links" role="list">
               <li><a href="https://www.uber.com/us/en/blog/ureview/">uReview at Uber</a></li>
             </ul>
@@ -55,8 +55,8 @@
               <span class="timeline-date">2025</span>
               <span class="timeline-title">Agentic code review</span>
             </summary>
-            <p>Coding agents from Augment and Cursor, and later Claude Code and Codex, could investigate a change in steps. An agent could read a diff, follow a call into another file, and use what it found to decide where to look next. Catching all the important bugs started to feel plausible.</p>
-            <p>Agents still hallucinated, missed instructions, and offered suggestions that developers routinely passed over. Asking for a more exhaustive review often surfaced more real bugs alongside more noise. We needed to measure both precision (what fraction of reported bugs were real) and recall (what fraction of known bugs the reviewer caught). Measuring both let us see whether a change to the agent actually improved review. Our benchmark comparison and later CodeReviewBench paper describe how we approached that problem.</p>
+            <p>Agents fundamentally changed code review. Agentic harnesses like those from Augment and Cursor, and later Claude Code and Codex, could actually run multi-step analyses and read code across files. “Catching all bugs” seemed within sight, but LLMs still hallucinated occasionally, didn’t follow instructions reliably, and generated lots of noisy, low-value suggestions that developers never fixed.</p>
+            <p>The key challenge was achieving both high precision (most reported bugs were real) and high recall (most bugs were caught). Naive approaches usually got only one or the other. Evals helped us measure precision and recall and improve both by tuning the agent harnesses.</p>
             <ul class="timeline-links" role="list">
               <li><a href="https://www.augmentcode.com/blog/we-benchmarked-7-ai-code-review-tools-on-real-world-prs-here-are-the-results">Benchmarking seven review tools</a></li>
               <li><a href="https://arxiv.org/abs/2611.26942">CodeReviewBench · NeurIPS 2026</a></li>
@@ -67,11 +67,11 @@
         <li>
           <details>
             <summary>
-              <span class="timeline-date">January–June 2026</span>
-              <span class="timeline-title">Multiple PR to merge agents</span>
+              <span class="timeline-date">Early 2026</span>
+              <span class="timeline-title">Automating the entire PR to Merge phase</span>
             </summary>
-            <p>As labs gained access to more review data and evals for reinforcement learning, models got better at reviewing code directly. I started seeing a general-purpose coding agent achieve high precision and recall with a prompt as simple as “Review this PR, aiming to catch all issues while minimizing false positives.” Some of the work we had put into the agent harness was becoming redundant.</p>
-            <p>Yet developers were still reading every line and testing changes by hand. Even an excellent review could leave the time to merge largely unchanged. At Augment we began dividing up that work. Agents could approve low-risk PRs under a team’s policy, review individual lines, surface architectural decisions for discussion, run end-to-end tests, and fix review findings, CI failures, and merge conflicts. Engineers kept the final merge decision.</p>
+            <p>As model labs got access to more data and code review evals for reinforcement learning, LLMs got much better at doing code reviews natively. All the intelligence and secret sauce that went into agent harnesses to maximize coverage (i.e., achieve high recall) and minimize false positives (i.e., achieve high precision) slowly started becoming redundant as the model layer absorbed it. Simple prompts with vanilla coding agents like “Review this PR, aiming to catch all issues while minimizing false positives” got very high recall and precision.</p>
+            <p>However, we quickly realized that even if an agent could “catch all important bugs in a PR,” developers were still reading every line of code and manually testing PRs. The PR-to-merge phase was still not significantly faster. That’s when we introduced more agents to automate every facet of the PR-to-merge phase. We used one agent to auto-approve low-risk PRs, one agent to review code line by line, one agent to surface architectural decisions and build understanding, one agent to run end-to-end tests, and one to address review comments and fix CI failures and merge conflicts.</p>
             <ul class="timeline-links" role="list">
               <li><a href="https://www.augmentcode.com/blog/optimizing-pr-to-merge-loop">Our August write-up on the path from PR to merge</a></li>
             </ul>
@@ -80,11 +80,11 @@
         <li>
           <details>
             <summary>
-              <span class="timeline-date">July–December 2026</span>
+              <span class="timeline-date">Late 2026</span>
               <span class="timeline-title">Software Factories</span>
             </summary>
-            <p>As agents took on more coding and review, model labs and AI-native startups began connecting them across the software development lifecycle. At Augment, this became our software factory. Agents could take a requirement through a ticket and a PR into production. The interesting part for me was what happened next.</p>
-            <p>A production metric or a piece of user feedback could lead an agent to investigate, open a ticket, propose a new requirement, or prepare a fix. The goal was for agents to carry the work between stages and bring in a person when the next step called for judgment.</p>
+            <p>As coding and code review were starting to get fully automated with agents, most model labs and AI-native startups built software factories. Agents drove all stages of the SDLC, from requirements to tickets to PRs to production, and used production signals such as metrics and feedback to generate new requirements, tickets, and PRs.</p>
+            <p>The goal was to have agents drive most of the SDLC and pull in humans only for judgment calls. See our blog on how we did this at Augment to achieve a 4.5x speedup.</p>
             <ul class="timeline-links" role="list">
               <li><a href="https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">How we built Augment’s software factory</a></li>
             </ul>
@@ -96,8 +96,8 @@
               <span class="timeline-date">2027 onwards · Outlook</span>
               <span class="timeline-title">The future of agentic software engineering</span>
             </summary>
-            <p>I expect software factories to become common among companies that adopt AI early. The hard problems I see ahead are giving agents reliable long-term memory, helping them improve from experience, and trusting them with more design decisions. An agent that remembers why a team rejected a design has a better chance of knowing when to revisit it.</p>
-            <p>I think we’ll get ever closer to automating the whole development lifecycle. I doubt we’ll reach 100%. People still have to decide what the company is for, which values it stands for, and what they’re willing to do to achieve its mission.</p>
+            <p>Software factories will become widespread among AI-forward companies, and the focus will be on automating as much of the work people do across the SDLC as possible. The main challenges are building reliable long-term memory, developing self-improving agents, and enabling agents to make more and more design decisions and judgment calls autonomously.</p>
+            <p>Basically, the whole SDLC will move ever closer to 100% automation. People will still need to define the company’s mission and values and decide how to pursue that mission.</p>
           </details>
         </li>
       </ol>
@@ -115,7 +115,7 @@
       </div>
     </section>
     <section id="blog" class="section"><h2>Featured blog posts</h2><div class="pair"><article class="entry"><p class="meta">Sep 2026 · Augment Code</p><h3><a href="https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">How We Built Augment’s Software Factory</a></h3><p>How we chose which bottlenecks to automate, where people stayed in the loop, and what changed across engineering.</p></article><article class="entry"><p class="meta">Mar 2026 · Augment Code</p><h3><a href="https://www.augmentcode.com/blog/how-we-built-high-quality-ai-code-review-agent">How We Built a High-Quality AI Code Review Agent</a></h3><p>What context retrieval and evaluation contribute to useful code review.</p></article></div><a class="detail" href="writing.html">View all nine articles</a></section>
-    <section id="skills" class="section compact"><h2>Research</h2><p>The UCLA work looked at faster program analysis, fewer false positives, and automated repair. Recent work asks how to measure the quality of AI code review in practice.</p><a class="detail" href="research.html">View publications and dissertation</a></section>
+    <section id="skills" class="section compact"><h2>Research</h2><p>My UCLA research looked at faster program analysis, fewer false positives, and automated repair. Recent work asks how to measure the quality of AI code review in practice.</p><a class="detail" href="research.html">View publications and dissertation</a></section>
     <section id="about" class="section compact">
       <h2>About</h2>
       <p>I like open-ended engineering problems where figuring out what to solve is part of the work. I draw on theory, heuristics, and experiments depending on what helps the tool work under real constraints.</p>
