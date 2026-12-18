@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What I’d build to help engineers ship more changes they can stand behind, from interactive coding agents to a software factory.">
+  <title>The 2026 Playbook to 10x Your SDLC Using Agents · Akshay Utture</title>
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body class="playbook-page">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="wrap masthead"><a class="brand" href="index.html">Akshay Utture</a><nav aria-label="Primary"><a href="index.html#work">Work</a> <a href="writing.html">Blogs</a> <a href="research.html">Research</a> <a href="Resume.pdf">Résumé</a></nav></header>
+  <main id="content" class="wrap">
+    <article class="playbook">
+      <header class="page-intro">
+        <p class="meta"><strong>Akshay Utture</strong> · <time datetime="2026-12">December 2026</time></p>
+        <h1>The 2026 Playbook to <em>10x</em> Your SDLC Using Agents</h1>
+        <a class="factory-illustration" href="images/sdlc-milestones.png">
+          <img src="images/sdlc-milestones.png" width="2172" height="724"
+               alt="View the full-size roadmap from 1x with a traditional SDLC to 2x with AI coding assistants, 5x with a software factory, and 10x with decentralized decisions and verification.">
+        </a>
+      </header>
+      <p>Today’s coding agents can take an engineering team to 10x velocity across the software development lifecycle (SDLC). By 10x, I mean each engineer ships ten times as many comparable changes per week as they did in mid-2025, while keeping the defect rate at or below what it was then. This blog outlines the playbook I’ve seen AI-native companies use in 2026 to work toward that goal. Note that things will likely change rapidly in 2027 as the tectonic plates of AI model research keep moving.</p>
+      <p>I lived through Augment’s shift from 1x to 2x. By late 2025, every engineer on our team was using AI to write code. Then I led the Automations team that built our software factory and took us from 2x to roughly 9x. We measured a 4.5x increase in size-adjusted output per active developer between November 2025 and July 2026, while our revert rate fell from 1.9% to 0.4%. See <a href="https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">how we built Augment’s software factory</a>.</p>
+      <p>I’ll cover four questions I’d ask when building an internal software factory.</p>
+      <ul class="article-links" role="list">
+        <li><a href="#bottlenecks">Where does work get stuck at 1x, 2x, 5x, and 10x?</a></li>
+        <li><a href="#software-factory">What components does a software factory need, and which platforms can you build it on?</a></li>
+        <li><a href="#decisions-and-verification">How do you verify changes at that pace, and what needs to change about how your teams make decisions?</a></li>
+        <li><a href="#risks">What risks do you take on when you chase 10x?</a></li>
+      </ul>
+
+      <section class="section" aria-labelledby="bottlenecks">
+        <h2 id="bottlenecks">How the bottleneck moves from 1x to 10x</h2>
+        <p>I use 2x, 5x, and 10x as approximate milestones. PRs might start piling up in your review queue well before you hit 2x. That’s a good time to tackle code review, whatever your speedup happens to be.</p>
+        <div class="velocity-panel">
+          <div class="velocity-key" aria-hidden="true"><span>Stage</span><span>Bottleneck</span><span>Solution</span></div>
+          <ol class="velocity-stages" role="list">
+            <li>
+              <details>
+                <summary>
+                  <span class="velocity-factor">1×</span>
+                  <span class="velocity-heading">
+                    <strong><small>Bottleneck</small>Writing the code</strong>
+                    <span><small>Solution</small>Give every engineer an AI coding agent.</span>
+                  </span>
+                  <span class="velocity-toggle" aria-hidden="true"></span>
+                </summary>
+                <p>Most software companies are in the 1x–2x range. Giving every engineer an interactive AI coding tool speeds up coding and can give you a 30–40% speedup across the SDLC. Running agents in parallel, maintaining high-quality <code>AGENTS.md</code> files and skills, and setting up MCP servers or direct integrations with GitHub can get you all the way to 2x.</p>
+                <p>Why does the speedup taper off? Suppose you spend half your week writing code. Even if you write it ten times faster, the same work still takes 55% of your week. That’s about 1.8x.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>
+                  <span class="velocity-factor">2×</span>
+                  <span class="velocity-heading">
+                    <strong><small>Bottleneck</small>Everything around the code</strong>
+                    <span><small>Solution</small>Build a software factory.</span>
+                  </span>
+                  <span class="velocity-toggle" aria-hidden="true"></span>
+                </summary>
+                <p>Once you reach 2x, you realize that everything around coding becomes the bottleneck. Think of the time spent reviewing code, testing changes, responding to incidents, triaging feedback, and writing design docs.</p>
+                <p>The solution almost every AI lab and AI-native company has arrived at is to build a software factory. When someone opens a PR or an alert fires, agents automatically start work on the corresponding stage of the SDLC. Humans step in for judgment calls and final approval.</p>
+                <p>At this point, you can increase engineering output without growing headcount proportionally and see speedups all the way up to 5x. For examples of how teams are automating this work, see <a href="https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">Augment</a>, <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">Anthropic</a>, and <a href="https://x.com/jmwind/status/2133007274528379291">Spotify</a>.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>
+                  <span class="velocity-factor">5×</span>
+                  <span class="velocity-heading">
+                    <strong><small>Bottleneck</small>Decisions and Verification</strong>
+                    <span><small>Solution</small>Delegate decisions. Strengthen verification.</span>
+                  </span>
+                  <span class="velocity-toggle" aria-hidden="true"></span>
+                </summary>
+                <p>Once you reach 5x, you run into three new bottlenecks. Your organization takes too long to make decisions, verification slows you down, and teams outside engineering struggle to keep up.</p>
+                <p>To get past 5x, you need to decentralize decision-making, invest more in verification, and build automations or “factories” for other business functions.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>
+                  <span class="velocity-factor">10×</span>
+                  <span class="velocity-heading velocity-question">
+                    <strong>What will the next bottleneck be?</strong>
+                  </span>
+                  <span class="velocity-toggle" aria-hidden="true"></span>
+                </summary>
+                <p>Very few companies have reached 10x, and it’s unclear how soon we’ll be able to go beyond it. As <a href="https://x.com/addyosmani/status/2128026328871952420">Addy Osmani from the Claude Code team points out</a>, model intelligence is no longer the bottleneck. I think some of the biggest constraints at this point are in the real world. If you roll out five times as many features, can your customers try them out and give you useful feedback at that rate?</p>
+                <p><strong>Long-term memory</strong> is another bottleneck. Just about every agent platform supports it in some form, but I’ve yet to see anyone solve it well, especially for autonomous agents shared by a team. Say an engineer explains to a code review agent why a particular change is safe. Six months later, when someone else opens a similar PR, will the agent remember that decision and know whether it still applies?</p>
+              </details>
+            </li>
+          </ol>
+        </div>
+        <p>How to get to 2x with AI coding tools is fairly well understood. So we’ll dive deeper into how to build a software factory to get to 5x and how to rethink decision-making and verification to get to 10x.</p>
+      </section>
+
+      <section class="section factory" aria-labelledby="software-factory">
+        <h2 id="software-factory">Building a Software Factory</h2>
+
+        <h3>Why is a software factory so much more effective than individual coding assistants?</h3>
+        <p>Two things make the difference for me. Automations free up engineers’ time and attention, and team workflows raise the floor for everyone.</p>
+
+        <a class="factory-illustration" href="images/automations-team-workflows.png">
+          <img src="images/automations-team-workflows.png" width="1254" height="1254" loading="lazy"
+               alt="View the full-size comparison. At Augment, automation cut human touchpoints per PR from 10–15 to three. A shared incident agent gives every on-call engineer the same investigation workflow.">
+        </a>
+
+        <p><strong>Automations.</strong> Take code review. I prompt my coding agent to put up a PR. My reviewer prompts theirs to explain the change and review it. I prompt mine to address the review comments. CI fails, so I prompt it again. By the time CI passes, there’s a merge conflict. And I still have to ask the agent to test the change end to end.</p>
+        <p>At this point, I’m basically a “meat proxy” for typing prompts. GitHub already knows when someone posts a review comment or a CI check fails. Why does the agent need to wait for me to tell it?</p>
+        <p>In a software factory, opening the PR kicks off review and testing. New comments, CI failures, and merge conflicts trigger follow-up work. The goal is for the PR to be green by the time I come back to it. If the agent disagrees with a reviewer, that’s a judgment call I want to make.</p>
+        <p>At Augment, we went from roughly 10–15 human touchpoints per PR to three. We review the design and architecture decisions, inspect the evidence from end-to-end testing, and decide whether to merge. See <a href="https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">how we built Augment’s software factory</a>.</p>
+
+        <p><strong>Team workflows.</strong> AI fluency varies quite a bit even within a single team. Say one engineer has a Claude Code setup that can resolve 95% of the incidents they get paged for. Another has figured out how to automate a handful of cases. A third still investigates every incident manually. How quickly you resolve an incident now depends on who’s on call.</p>
+        <p>Turn the first engineer’s setup into a shared workflow that runs whenever a PagerDuty alert fires. Now everyone starts with the same investigation, and the next time someone figures out how to handle a new class of incidents, the entire team benefits.</p>
+
+        <h3 id="factory-components">Main components of your software factory</h3>
+        <p>Every Software Factory platform has arrived at these same core primitives. I would recommend reading the <a href="https://docs.augmentcode.com/introduction">Augment Cosmos docs</a> or <a href="https://platform.claude.com/docs/en/managed-agents/overview">Claude Managed Agents docs</a> for more details.</p>
+        <a class="factory-illustration" href="images/software-factory-components.png">
+          <img src="images/software-factory-components.png" width="1536" height="1024" loading="lazy"
+               alt="View the full-size diagram. Code review, incident response, feedback triage, and end-to-end testing share four layers of infrastructure: automation and setup, billing and governance, connectors, and the core agent runtime.">
+        </a>
+
+        <p>Each layer of the software factory builds on the ones below it. Ideally, you want a central platform team to own the bottom four layers so each team can avoid reinventing the wheel. Teams can then customize their agents and automations in the top layer. Let’s work our way up.</p>
+
+        <h4>Core</h4>
+        <p>This is the foundation of your cloud agent platform. You need four things.</p>
+        <ul>
+          <li>A cloud-hosted or self-hosted VM where the agent can run code and tools.</li>
+          <li>An agent loop that runs in a CLI like Claude Code or on the backend, as in Claude Managed Agents.</li>
+          <li>Durable session storage so you can close your laptop and pick up where you left off.</li>
+          <li>An agent definition that specifies the agent’s name, prompt, environment, and connectors. I’d keep these definitions in Git so you can review, version, and roll back changes.</li>
+        </ul>
+
+        <h4>Connectors</h4>
+        <p>For the SDLC, I’d start with GitHub, Slack, Linear, Datadog, and Google Cloud, or their equivalents at your company. You’ll want agents that can act on behalf of a user (e.g., via personal GitHub OAuth) and agents that act as bots (e.g., via a GitHub App).</p>
+        <ul>
+          <li><strong>Webhooks</strong> tell the platform when someone opens a PR or posts a Slack message.</li>
+          <li><strong>MCP servers and native integrations</strong> let agents read from and write to these systems.</li>
+          <li><strong>Secrets management</strong> gives agents access to the credentials they need.</li>
+        </ul>
+
+        <h4>Billing &amp; Governance</h4>
+        <p>Once multiple teams share the platform, you need to know who can change an automation, what it did, and who’s paying for it.</p>
+        <ul>
+          <li><strong>Workspaces</strong> let teams manage their own agent definitions, MCP servers, and environments.</li>
+          <li><strong>Object-level access control (OLAC)</strong> lets you decide who can create, view, use, or edit each component.</li>
+          <li><strong>Budgets</strong> help you control spending per session, service account, and workspace.</li>
+          <li><strong>Telemetry and audit logs</strong> let you trace a failed run, see what it cost, and find out who last changed the automation.</li>
+        </ul>
+
+        <h4>Automation and Setup</h4>
+        <p><strong>Triggers and subscriptions.</strong> When someone opens a PR, you want to start a new code review session. When they push a fix or reply to a comment, you want the existing session to pick up where it left off. A trigger starts the session. A subscription routes subsequent events on that PR back to it.</p>
+        <p><strong>Service accounts.</strong> If I set up code review for the entire company, I don’t want every review attributed or billed to me. Give the automation its own service account.</p>
+        <p><strong>Agent templates.</strong> Give teams a working starting point for common automations like code review and incident response. I’d ship templates for the different software stacks in use at your company, with prompts you’ve tested end to end. The agent should pull in a human when it needs a judgment call or hits an error it can’t resolve.</p>
+        <p id="agent-memory"><strong>Memory.</strong> I’ve yet to see anyone solve proactive long-term memory for shared autonomous agents. Say an engineer tells your code review agent to ignore a warning on a PR. Before the agent applies that feedback to someone else’s PR, it has to answer three questions.</p>
+        <ul>
+          <li><strong>Generality.</strong> Was this a one-off exception, or should the agent apply it to future PRs? Does it apply to every directory in the repo? Does it cover every variation of this code pattern?</li>
+          <li><strong>Recency.</strong> Has the code or the team’s guidance changed since then?</li>
+          <li><strong>Authority.</strong> Who gets to make that call if the engineer and the service owner disagree?</li>
+        </ul>
+        <p>For now, I’d put repo-specific guidance in <code>AGENTS.md</code> files, capture repeatable procedures in skills and runbooks, and point agents to a shared “tribal knowledge” repo for the decisions and context that live in people’s heads.</p>
+        <p><strong>Setup agent.</strong> Once you expose all the Software Factory components through an MCP server or a CLI, you can have an agent configure the factory for you. A user should be able to say something like this.</p>
+        <blockquote>“Set up code review for repo X. Run it on every new PR, bill it to service account Y, and make it available only to members of this workspace.”</blockquote>
+        <p>We built <a href="https://docs.augmentcode.com/cosmos/advisor/overview">Cosmos Advisor</a> for this. You can also use <a href="https://platform.claude.com/docs/en/managed-agents/quickstart">Claude Code with the <code>ant</code> CLI</a> to configure Claude Managed Agents.</p>
+
+        <h4 id="first-automation">Which SDLC automation should you start with?</h4>
+        <p>I’d start with one team and ask them which repetitive task eats up the most engineering time. Say it’s incident response. Walk through the last few incidents with whoever was on call. Did they pull up the same dashboards, check recent deployments, and search the logs for the same errors every time?</p>
+        <p>That’s your first automation. Have a software factory agent run those checks as soon as a PagerDuty alert fires and put the findings in the incident channel. The engineer on call can then decide whether to roll back a deployment or dig deeper.</p>
+        <p>At Augment, we’ve written about how we did this for <a href="https://www.augmentcode.com/blog/solving-code-review-with-cosmos">code review</a>, <a href="https://www.augmentcode.com/blog/scaling-incident-management-for-an-ai-native-organization-using-cosmos">incident response</a>, <a href="https://www.augmentcode.com/blog/feedback-triage-with-cosmos">feedback triage</a>, and <a href="https://www.augmentcode.com/blog/optimizing-pr-to-merge-loop">end-to-end verification before merging</a>.</p>
+
+        <h4 id="automation-evals">Evals, Feedback, and Gradual Rollout for Your Automations</h4>
+        <p>Once your automation works well for one team, how do you roll it out to the rest of engineering without introducing regressions? I’d add one team at a time. Before adding the next one, I’d check both developer feedback and session quality across the teams already using it.</p>
+
+        <p><strong>Developer feedback.</strong> Set up a Slack channel where engineers can report mistakes and regressions by dropping in a link to the session. Have a Feedback Triage agent monitor the channel, pull up the session history, and investigate what went wrong. For example, did the incident response agent miss a spike in errors because it couldn’t access the new team’s logs?</p>
+
+        <p><strong>Online session analysis.</strong> Most engineers won’t report every bad session. I’d run a Session Analyzer on completed sessions using an LLM as a judge. I’d start with a fast, inexpensive model and have it answer four questions.</p>
+        <ol>
+          <li><strong>Tools and context.</strong> Did a tool call fail? Was the agent missing permissions or crucial data?</li>
+          <li><strong>Acceptance.</strong> Did the engineer act on the agent’s suggestion? For example, did the PR author address the review comment?</li>
+          <li><strong>Human steering.</strong> How often did someone have to step in to get the agent to the right answer?</li>
+          <li><strong>Cost.</strong> How much did each subtask cost? Where could we get the same result for less?</li>
+        </ol>
+
+        <p>What about offline evals? Building and maintaining a high-quality benchmark is a lot of work, and it’s easy to get wrong. If you’re a model lab using those examples for training, that investment can pay off. For most internal devtools teams, I’d invest in the Slack feedback channel and the Session Analyzer first.</p>
+
+        <h3>Platforms to build your software factory on</h3>
+
+        <h4>1. Build on a model provider’s platform</h4>
+        <p>I’d start by looking at <a href="https://claude.com/platform/claude-managed-agents">Claude Managed Agents</a>, <a href="https://developers.openai.com/api/docs/guides/agents-api/overview">OpenAI’s Agents API</a>, and <a href="https://cursor.com/changelog/03-05-26">Cursor Automations</a>. If you want to get a specific workflow up and running quickly, try <a href="https://claude.com/resources/articles/introducing-claude-ship">Claude Ship</a> for PRs or <a href="https://support.claude.com/en/articles/15594475-what-is-claude-tag">Claude Tag</a> to kick off work from a conversation.</p>
+        <p><a href="https://developers.openai.com/api/docs/guides/agents-api/overview">OpenAI</a> and <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a> charge for usage, including tokens and runtime, with no separate fee for the cloud agent platform.</p>
+        <p>Both support self-hosted sandboxes. Anthropic also lets you <a href="https://platform.claude.com/docs/en/managed-agents/choosing-an-environment">self-host the entire Claude Managed Agents service</a>, including session history, and <a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider">route inference through Amazon Bedrock or your own model gateway</a>.</p>
+        <p>The downside is model lock-in. I have no idea who’ll have the best or cheapest model a year from now, and ripping out a software factory is a lot harder than switching an individual engineer’s coding tool. Some <a href="https://cursor.com/en-US/pricing">Cursor plans</a> give you more flexibility by supporting third-party models.</p>
+
+        <h4>2. Use an independent platform</h4>
+        <p>If you want the flexibility to switch models, I’d look at <a href="https://www.augmentcode.com/solutions/automations">Augment Cosmos</a>, <a href="https://devin.ai/">Cognition’s Devin</a>, <a href="https://www.factory.ai/">Factory</a>, <a href="https://www.openhands.dev/enterprise">OpenHands</a>, and <a href="https://www.warp.dev/">Warp</a>. I’d try running the same workflow on two models and see what you have to change. Model choice, self-hosting options, and enterprise support vary across platforms.</p>
+        <p>I’d pick one mature platform so teams can reuse environments, integrations, and access controls. Factor in any platform fees on top of token costs. Also consider how confident you are that the vendor will be around in two years.</p>
+
+        <h4>3. Build it yourself</h4>
+        <p>I’d consider building in-house if you have a strong internal devtools team, need tighter control over your data for security reasons, or plan to offer the platform to your customers. <a href="https://www.uber.com/us/en/blog/efficient-software-factory/">Uber</a> built parts of its factory in-house. The tradeoff is that you have to maintain features you’d get out of the box elsewhere.</p>
+      </section>
+
+      <section class="section">
+        <h2 id="decisions-and-verification">Decision and Verification Bottlenecks</h2>
+        <p><strong>Decision bottlenecks.</strong> An engineer finishes a week’s worth of work in a day, then spends the rest of the week waiting for a meeting with their PM or someone higher up to decide what to ship next. If every team is waiting on the same few people, you need to give the engineers who manage the agents both ownership of the work and the authority to decide what to ship next.</p>
+        <p><strong>Sound verification.</strong> Verification is already part of your software factory. The hard part is verifying 100% of changes across all the dimensions that matter, including correctness, security, performance, UX, and rollout safety. Getting there takes time and ongoing investment. You’ll know you’re there when an engineer can glance at the verification report and trust it enough to ship to production.</p>
+        <p><strong>Keeping the rest of the company in sync.</strong> At some point, speeding up engineering further won’t help much unless sales, support, finance, legal, marketing, analytics, and compliance can keep up. If it takes ten months to get approval from a customer’s legal team, how much sooner can they use the feature you shipped? And if your support team can’t keep up with feedback from each new release, how do you know what to fix before the next one?</p>
+      </section>
+
+      <section class="section">
+        <h2 id="risks">The Risks of Moving at 10x Speed</h2>
+        <p><strong>Cognitive surrender.</strong> I just said you should be able to glance at a verification report and ship to production. The risk is that you get into the habit of doing that even when the agent has made a design decision you should be questioning. Before you know it, the agent’s in the driver’s seat and you’re a passenger.</p>
+        <p><strong>Cognitive overload.</strong> Even if you’re thinking through every design decision, how many features and systems can you keep in your head at once? You might understand each change as it lands and still end up with parts of the system that nobody on the team understands end to end.</p>
+        <p><strong>Brittle organizations.</strong> A small AI-native team can own an entire product line and move incredibly fast. But what happens when you lose one or two of those engineers? One underrated benefit of the slower way we used to build software was the redundancy it created. By the time a feature shipped, several engineers had helped design, implement, test, or review it. When one of them left, the others knew enough to take over.</p>
+        <p><strong>Mistaking speed for progress.</strong> You may be shipping code ten times as fast, but are you actually moving the needle on your product or business? Are you growing revenue, lowering costs, improving the user experience, closing feature gaps with competitors, or improving your security posture? If none of those things are happening, maybe engineering velocity was never the bottleneck, and speeding up engineering further isn’t the most important problem for you to solve.</p>
+      </section>
+      <h2 class="related-heading">Related reading</h2>
+      <ul class="article-links" role="list">
+        <li><a href="https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">Beyond AI Coding Agents: How We Built Augment’s Software Factory · Augment Code</a></li>
+        <li><a href="index.html#evolution">The Evolution of Automated Code Review and Software Factories</a></li>
+        <li><a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">The path to an AI-native SDLC: where and how to start · Anthropic</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer class="wrap footer"><span>Akshay Utture</span><a href="writing.html">All blog posts</a></footer>
+</body>
+</html>
