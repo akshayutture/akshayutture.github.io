@@ -20,7 +20,7 @@
                alt="View the full-size roadmap from 1x with a traditional SDLC to 2x with AI coding assistants, 5x with a software factory, and 10x with decentralized decisions and verification.">
         </a>
       </header>
-      <p>Today’s coding agents can take an engineering team to 10x velocity across the software development lifecycle (SDLC). By 10x, I mean each engineer ships ten times as many comparable changes per week as they did in mid-2025, while keeping the defect rate at or below what it was then. This blog outlines the playbook I’ve seen AI-native companies use in 2026 to work toward that goal. Note that things will likely change rapidly in 2027 as the tectonic plates of AI model research keep moving.</p>
+      <p>Today’s coding agents can take an engineering team to 10x velocity across the software development lifecycle (SDLC). By 10x, I mean each engineer ships ten times as many comparable changes per week as they did in early 2025, while keeping the defect rate at or below what it was then. This blog outlines the playbook I’ve seen AI-native companies use in 2026 to work toward that goal. Note that things will likely change rapidly in 2027 as the tectonic plates of AI model research keep moving.</p>
       <p>I lived through Augment’s shift from 1x to 2x. By late 2025, every engineer on our team was using AI to write code. Then I led the Automations team that built our software factory and took us from 2x to roughly 9x. We measured a 4.5x increase in size-adjusted output per active developer between November 2025 and July 2026, while our revert rate fell from 1.9% to 0.4%. See <a href="https://www.augmentcode.com/blog/beyond-ai-coding-agents-how-we-built-augments-software-factory">how we built Augment’s software factory</a>.</p>
       <p>I’ll cover four questions I’d ask when building an internal software factory.</p>
       <ul class="article-links" role="list">
@@ -130,12 +130,12 @@
         <ul>
           <li>A cloud-hosted or self-hosted VM where the agent can run code and tools.</li>
           <li>An agent loop that runs in a CLI like Claude Code or on the backend, as in Claude Managed Agents.</li>
-          <li>Durable session storage so you can close your laptop and pick up where you left off.</li>
+          <li>Durable session storage so that agents can run in the background.</li>
           <li>An agent definition that specifies the agent’s name, prompt, environment, and connectors. I’d keep these definitions in Git so you can review, version, and roll back changes.</li>
         </ul>
 
         <h4>Connectors</h4>
-        <p>For the SDLC, I’d start with GitHub, Slack, Linear, Datadog, and Google Cloud, or their equivalents at your company. You’ll want agents that can act on behalf of a user (e.g., via personal GitHub OAuth) and agents that act as bots (e.g., via a GitHub App).</p>
+        <p>For the SDLC, I’d start with GitHub, Slack, Linear, Datadog, and GCP, or their equivalents at your company. You’ll want agents that can act on behalf of a user (e.g., via personal GitHub OAuth) and agents that act as bots (e.g., via a GitHub App).</p>
         <ul>
           <li><strong>Webhooks</strong> tell the platform when someone opens a PR or posts a Slack message.</li>
           <li><strong>MCP servers and native integrations</strong> let agents read from and write to these systems.</li>
@@ -211,7 +211,7 @@
 
       <section class="section">
         <h2 id="risks">The Risks of Moving at 10x Speed</h2>
-        <p><strong>Cognitive surrender.</strong> I just said you should be able to glance at a verification report and ship to production. The risk is that you get into the habit of doing that even when the agent has made a design decision you should be questioning. Before you know it, the agent’s in the driver’s seat and you’re a passenger.</p>
+        <p><strong>Cognitive surrender.</strong> It’s easy to outsource so much of your thinking to an agent that it ends up making all the judgment calls. At least today, agents don’t have all the context a senior engineer does. An agent might see what looks like an unused API and decide to remove it. You know that one of your biggest customers calls it only at the end of each quarter. That’s an expensive mistake.</p>
         <p><strong>Cognitive overload.</strong> Even if you’re thinking through every design decision, how many features and systems can you keep in your head at once? You might understand each change as it lands and still end up with parts of the system that nobody on the team understands end to end.</p>
         <p><strong>Brittle organizations.</strong> A small AI-native team can own an entire product line and move incredibly fast. But what happens when you lose one or two of those engineers? One underrated benefit of the slower way we used to build software was the redundancy it created. By the time a feature shipped, several engineers had helped design, implement, test, or review it. When one of them left, the others knew enough to take over.</p>
         <p><strong>Mistaking speed for progress.</strong> You may be shipping code ten times as fast, but are you actually moving the needle on your product or business? Are you growing revenue, lowering costs, improving the user experience, closing feature gaps with competitors, or improving your security posture? If none of those things are happening, maybe engineering velocity was never the bottleneck, and speeding up engineering further isn’t the most important problem for you to solve.</p>
